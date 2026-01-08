@@ -1,15 +1,23 @@
 void main() {
-  BankAccount nasabah = new BankAccount(namaPemilik: 'Fatih', saldo: -1000000);
+  BankAccount nasabah = new BankAccount(
+    namaPemilik: 'Fatih',
+    saldo: 1234567
+  );
 
   // setor valid
-  nasabah.setor = 2000100;
-  nasabah.setor = -1000000;
+  nasabah.setor = 1000;
+
+  // setor tidak valid
+  nasabah.setor = -1000;
+  
+  // tarik valid
   nasabah.tarik = 1000000;
-  nasabah.tarik = 1000000;
+  
+  // tarik tidak valid
   nasabah.tarik = -1000000;
   nasabah.tarik = 1000000;
 
-  print("${"-"*20}\nSaldo nasabah: ${nasabah.saldo}");
+  nasabah.printSaldo();
 }
 
 class BankAccount {
@@ -31,7 +39,7 @@ class BankAccount {
   // setter
   void set setor(double jumlah) {
     if (jumlah <= 0) {
-      print("⚠️ Gagal! Jumlah setoran harus lebih besar dari 0");
+      print("⚠️ Gagal! Jumlah setoran harus lebih besar dari Rp. 0");
       return;
     }
     
@@ -41,7 +49,7 @@ class BankAccount {
 
   void set tarik(double jumlah) {
     if (jumlah <= 0) {
-      print("⚠️ Gagal! Jumlah penarikan harus lebih besar dari 0");
+      print("⚠️ Gagal! Jumlah penarikan harus lebih besar dari Rp. 0");
       return;
     }
 
@@ -52,5 +60,9 @@ class BankAccount {
     
     _saldo -= jumlah;
     print("Sukses! Saldo tersisa: Rp. ${saldo}");
+  }
+
+  void printSaldo(){
+    print("${"=" * 50}\nNasabah\t: $_namaPemilik\nSaldo\t: Rp. $_saldo\n${"=" * 50}");
   }
 }
