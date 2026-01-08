@@ -1,0 +1,2 @@
+Mendisable analytics
+dart --disable-analytics
