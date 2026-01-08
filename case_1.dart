@@ -1,4 +1,5 @@
 void main() {
+
   List<Map<String, dynamic>> teman = [
     {'nama': 'Andi', 'ultah': '2000-01-30'},
     {'nama': 'Budi', 'ultah': '1999-11-01'},
@@ -7,7 +8,7 @@ void main() {
     {'nama': 'Edi', 'ultah': null},
   ];
   
-  var now = DateTime.now();
+  DateTime now = DateTime.now();
   
   String bulanSekarang = [
     'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
@@ -24,7 +25,7 @@ void main() {
     
     if(ultah == null || ultah.isEmpty){
       dataTidakLengkap.add("- Data $nama tidak lengkap, dilewati...");
-      return; // skipped
+      return; // continue to next data
     }
 
     DateTime dateUltah = DateTime.parse(ultah);
